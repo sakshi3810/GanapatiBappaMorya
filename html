@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ganapati Bappa Morya – Festive Banner</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111826;
+      --accent:#ff914d;
+      --accent2:#ffd166;
+      --text:#e6eef7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, #1b2740 0%, transparent 60%),
+        linear-gradient(180deg, #0a0f16, var(--bg));
+      color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+    }
+    .card{
+      width:min(900px, 92vw);
+      background:linear-gradient(180deg, #121a2a, var(--card));
+      border:1px solid #1f2941;
+      border-radius:22px;
+      padding:28px 22px 36px;
+      position:relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .card::after{ /* subtle top shine */
+      content:"";position:absolute;inset:0 0 auto; height:120px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+      pointer-events:none;
+    }
+
+    /* Garland */
+    .garland{
+      --bulb-size:16px;
+      --wire:#2a3b5f;
+      position:relative;
+      margin:4px auto 20px;
+      width:100%;
+      height:62px;
+      overflow:visible;
+    }
+    .wire{
+      position:absolute; inset:0;
+      border-top:3px dashed var(--wire);
+      border-radius:50% 50% 0 0 / 100% 100% 0 0;
+      transform:translateY(10px);
+      opacity:.7;
+    }
+    .bulbs{ position:absolute; inset:0; display:flex; justify-content:space-between; align-items:flex-start; padding:0 20px; }
+    .bulb{
+      width:var(--bulb-size); height:var(--bulb-size);
+      border-radius:50%;
+      margin-top:20px;
+      position:relative;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.6));
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+    .bulb::after{ /* cap */
+      content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+      width:10px; height:6px; background:#3b4b70; border-radius:2px 2px 0 0;
+    }
+    /* Colors with staggered delays */
+    .bulb:nth-child(6n+1){ background:#ff5c5c; animation-delay:.0s; box-shadow:0 0 12px #ff5c5c; }
+    .bulb:nth-child(6n+2){ background:#ffd166; animation-delay:.2s; box-shadow:0 0 12px #ffd166; }
+    .bulb:nth-child(6n+3){ background:#5cf7a9; animation-delay:.4s; box-shadow:0 0 12px #5cf7a9; }
+    .bulb:nth-child(6n+4){ background:#7eb6ff; animation-delay:.6s; box-shadow:0 0 12px #7eb6ff; }
+    .bulb:nth-child(6n+5){ background:#ff9bf1; animation-delay:.8s; box-shadow:0 0 12px #ff9bf1; }
+    .bulb:nth-child(6n){   background:#ffa14e; animation-delay:1.0s; box-shadow:0 0 12px #ffa14e; }
+
+    @keyframes twinkle{
+      0%, 100%{ opacity:.35; transform: translateY(0) scale(.94); filter:brightness(.9); }
+      50%{ opacity:1; transform: translateY(-2px) scale(1.06); filter:brightness(1.2); }
+    }
+
+    /* Title */
+    .title{
+      text-align:center;
+      line-height:1.05;
+      margin:6px 0 10px;
+      font-weight:800;
+      font-size: clamp(30px, 6.2vw, 72px);
+      letter-spacing: .5px;
+      background: linear-gradient(92deg, #ffd166 0%, #ff914d 30%, #ff4d6d 65%, #ffd166 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 20px rgba(255, 157, 77, .12);
+      animation: hue 10s linear infinite;
+    }
+    @keyframes hue{ to{ filter:hue-rotate(360deg); } }
+
+    .sub{
+      text-align:center; opacity:.85; margin:4px 0 12px; font-size:clamp(14px, 2.3vw, 18px);
+    }
+
+    /* Om + diya row */
+    .row{ display:flex; gap:12px; align-items:center; justify-content:center; margin:6px 0 18px; font-size:clamp(20px, 4vw, 30px); }
+    .chip{
+      padding:6px 12px; border:1px solid #273454; border-radius:999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow: inset 0 -6px 18px rgba(255,255,255,.02), 0 8px 24px rgba(0,0,0,.35);
+    }
+
+    /* Decorative borders */
+    .confetti{
+      position:absolute; inset:auto 0 -2px 0; height:2px; background:linear-gradient(90deg, #ff5c5c, #ffd166, #5cf7a9, #7eb6ff, #ff9bf1, #ffa14e);
+      filter: blur(.6px); opacity:.9;
+    }
+    .confetti.top{ top:-2px; bottom:auto; }
+
+    /* Footer note */
+    .note{ text-align:center; font-size:12px; opacity:.7; margin-top:10px; }
+
+    /* Accessibility prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce){
+      .bulb, .title{ animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Ganesh Chaturthi banner">
+    <div class="confetti top" aria-hidden="true"></div>
+
+    <div class="garland" aria-hidden="true">
+      <div class="wire"></div>
+      <div class="bulbs">
+        <!-- 20 bulbs across the top -->
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+    </div>
+
+    <h1 class="title" aria-label="Ganapati Bappa Morya">Ganapati Bappa Morya</h1>
+    <p class="sub">🙏 शुभ गणेश चतुर्थी! May wisdom, prosperity, and joy light up your home. 🙏</p>
+
+    <div class="row" aria-hidden="true">
+      <span class="chip">🕉</span>
+      <span class="chip">🪔</span>
+      <span class="chip">🎉</span>
+    </div>
+
+    <div class="confetti" aria-hidden="true"></div>
+    <p class="note">27/08/2025 to 06/09/2025</p>
+  </main>
+</body>
+</html>
